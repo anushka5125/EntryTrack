@@ -1,0 +1,78 @@
+.accepted {
+    color: green;
+    font-weight: bold;
+}
+
+.pending {
+    color: orange;
+    font-weight: bold;
+}
+
+.rejected {
+    color: red;
+    font-weight: bold;
+}
+
+.dashoard-main {
+    background: #ffffff;
+    padding: 12px;
+    box-shadow: 0 2px 4.6px 0.4px #00000026;
+    border-radius: 8px;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.dashoard-main:hover {
+    transform: scale(1.05);
+}
+
+.dashboard-child p {
+    color: #535353;
+    font-size: 16px;
+}
+
+.dashboard-child h2 {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+/* Add a subtle shadow effect and border change when selected */
+.card {
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.highlighted-card {
+    border: 2px solid #007bff !important;
+    /* Highlight selected card */
+    box-shadow: 0px 4px 12px rgba(0, 123, 255, 0.2);
+}
+
+.dashboard-child {
+    font-family: 'Roboto', sans-serif;
+}
+
+.list-group-item {
+    border: none;
+    padding: 12px 15px;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+.image {
+    display: block !important;
+    width: 140px;
+    height: 140px !important;
+    border-radius: 100%;
+    object-fit: cover !important;
+}
+
+.button-spacing {
+    margin-right: 10px;
+    /* Adjust the value to your liking */
+}

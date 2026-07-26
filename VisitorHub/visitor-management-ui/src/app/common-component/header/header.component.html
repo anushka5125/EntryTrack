@@ -1,0 +1,182 @@
+<!-- header design start -->
+<!-- <app-loader *ngIf="isLoading"></app-loader> -->
+<div class="center">
+    <app-loader [loading]="loading"></app-loader>
+</div>
+<div class="container-fluid">
+    <div class="row p-2 border-bottom">
+        <div class="col-lg-2 col-md-3 col-sm-12 d-flex align-items-center">
+            <!-- <a href=""> <img class="img-fluid" style="width: 120px;" src="assets/images/agl-logo-bg .png" alt=""></a> -->
+            <img class="img-fluid" style="width: 120px;" src="assets/images/agl-logo-bg .png" alt="">
+        </div>
+        <div class="col-lg-2 col-md-2 col-sm-12 d-flex align-items-center justify-content-center">
+            <div class="clock-main">
+                <img class="me-2" src="assets/images/calendar-day.svg" alt="">
+                <span></span>
+            </div>
+            <div class="current-date-time">
+                <p class="mb-0">{{ currentDateTime }}</p>
+            </div>
+        </div>
+        <!-- <div class="col-lg-4 col-md-4 col-sm-12 d-flex justify-content-center align-items-center">
+            <form class=" d-flex justify-content-center align-items-center">
+                <input class="form-control form-header me-2" type="search"
+                    placeholder="Serach here visitor name, visitor ID " aria-label="Search">
+                <button class="btn-header" type="submit">
+                    <img src="assets/images/Search.svg" alt="" srcset="">
+                </button>
+            </form>
+        </div> -->
+        <div class="col-lg-8 col-md-8 col-sm-12 d-flex justify-content-end align-items-center">
+            <ul class="d-flex justify-content-end align-items-center gap-3">
+
+                <li>
+                    <div class="" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"
+                        aria-controls="offcanvasRight"><img src="assets/images/add-user.svg" alt="" srcset=""></div>
+
+                    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight"
+                        aria-labelledby="offcanvasRightLabel">
+                        <div class="offcanvas-header border-bottom">
+                            <h3 id="offcanvasRightLabel">Add Visitor</h3>
+                            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <form class="form-set" [formGroup]="visitorFormGroup">
+                                <div class="mb-4 required">
+                                    <label for="visitorName" class="form-label">Visitor Name<span
+                                            class="required-asterisk">*</span></label>
+                                    <input type="text" class="form-control input-form" id="visitorName"
+                                        aria-describedby="visitorName" placeholder="Enter your name"
+                                        formControlName="name" required>
+                                    <div
+                                        *ngIf="visitorFormGroup.get('name')?.invalid && visitorFormGroup.get('name')?.touched">
+                                        <small *ngIf="visitorFormGroup.get('name')?.hasError('required')"
+                                            class="text-danger">
+                                            Name is required.
+                                        </small>
+                                        <small *ngIf="visitorFormGroup.get('name')?.hasError('pattern')"
+                                            class="text-danger">
+                                            Name must contain only alphabetic characters, spaces, hyphens, or
+                                            apostrophes.
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="visitorContact" class="form-label">Mobile Number<span
+                                            class="required-asterisk">*</span></label>
+                                    <input type="tel" class="form-control input-form" id="visitorContact" maxlength="10"
+                                        placeholder="Enter mobile no. " formControlName="contact" required>
+                                    <div
+                                        *ngIf="visitorFormGroup.get('contact')?.hasError('required') && visitorFormGroup.get('contact')?.touched">
+                                        <small class="text-danger">Mobile number is required.</small>
+                                    </div>
+                                    <div
+                                        *ngIf="visitorFormGroup.get('contact')?.hasError('pattern') && visitorFormGroup.get('contact')?.touched">
+                                        <small class="text-danger">Please enter a valid 10-digit mobile number.</small>
+                                    </div>
+                                    <div
+                                        *ngIf="visitorFormGroup.get('contact')?.hasError('maxlength') && visitorFormGroup.get('contact')?.touched">
+                                        <small class="text-danger">Only 10 Digit Allowed</small>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="visitorEmail" class="form-label">email<span
+                                            class="required-asterisk">*</span></label>
+                                    <input type="email" class="form-control input-form" id="visitorEmail"
+                                        placeholder="Enter your email" formControlName="visitorEmail" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="visitTime" class="form-label">Time of Visit<span
+                                            class="required-asterisk">*</span></label>
+                                    <input type="datetime-local" class="form-control input-form" id="visitTime"
+                                        formControlName="timeOfVisit" required [min]="dateTimeOfVisit"
+                                        placeholder="dd-MM-yyyy" required>
+                                    <div
+                                        *ngIf="visitorFormGroup.get('timeOfVisit')?.invalid && visitorFormGroup.get('timeOfVisit')?.touched">
+                                        <small *ngIf="visitorFormGroup.get('timeOfVisit')?.hasError('required')"
+                                            class="text-danger">
+                                            Date is required.
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="department" class="form-label">Department<span
+                                            class="required-asterisk">*</span></label>
+                                    <select class="form-select input-form" aria-label="Default select example"
+                                        id="department" (change)="onDepartmentChange($event)">
+                                        <option value="" selected disabled>Select department</option>
+                                        <option *ngFor="let department of departments" [value]="department.departmentId"
+                                            required>
+                                            {{ department.departmentName }}
+                                        </option>
+                                    </select>
+
+                                </div>
+                                <div class="mb-4">
+                                    <label for="employee" class="form-label">Person To Meet<span
+                                            class="required-asterisk">*</span></label>
+                                    <select class="form-select input-form" aria-label="Default select example"
+                                        id="employee" formControlName="visitedEmployee" required>
+                                        <option [ngValue]="null" disabled>Select Employee</option>
+                                        <option *ngFor="let employee of visitorEmployees" [ngValue]="employee">
+                                            {{ employee.firstName }} {{ employee.lastName }} ({{ employee.employeeCode
+                                            }})
+                                        </option>
+                                    </select>
+                                    <div
+                                        *ngIf="visitorFormGroup.get('visitedEmployee')?.invalid && visitorFormGroup.get('visitedEmployee')?.touched">
+                                        <small *ngIf="visitorFormGroup.get('visitedEmployee')?.hasError('required')"
+                                            class="text-danger">
+                                            Emplyoyee is required.
+                                        </small>
+                                    </div>
+                                    <ng-template #noEmployees>
+                                        <option [value]="null" disabled>-- No Employees Found --</option>
+                                    </ng-template>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="purpose" class="form-label">Purpose Of Visit<span
+                                            class="required-asterisk">*</span></label>
+                                    <textarea class="form-control" id="purpose" rows="3" maxlength="500"
+                                        placeholder="Enter your purpose" formControlName="purposeOfVisit" required
+                                        (input)="updateCharCount($event)"></textarea>
+                                    <small id="charCount" class="char-count">{{ maxLength - currentLength }} characters
+                                        remaining</small>
+                                    <div
+                                        *ngIf="visitorFormGroup.get('purposeOfVisit')?.invalid && visitorFormGroup.get('purposeOfVisit')?.touched">
+                                        <small *ngIf="visitorFormGroup.get('purposeOfVisit')?.hasError('required')"
+                                            class="text-danger">
+                                            Purpose of visit is required.
+                                        </small>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary-set" (click)="onSubmit()"
+                                    data-bs-dismiss="offcanvas" aria-label="Close">Submit</button>
+                                <button type="reset" class="btn btn-primary-set" (click)="resetForm()">Reset</button>
+                            </form>
+                        </div>
+                    </div>
+                </li>
+                <!-- <li><a href="#"> <img src="assets/images/notic.svg" alt="" srcset=""> </a></li> -->
+                <!-- <li><a routerLink="/user-add"> <img src="assets/images/setting.svg" alt="" srcset=""> </a></li> -->
+                <li>
+
+                    <div class="d-flex justify-content-center align-items-center gap-2">
+                        <div class="dropdown" (click)="toggleDropdown($event)">
+                            <button class="btn btn-primary dropdown-toggle" id="dropdownMenuLink" type="button">
+                                Logout
+                            </button>
+                            <ul class="dropdown-menu" [class.show]="dropdownOpen" aria-labelledby="dropdownMenuLink">
+                                <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Admin</h4>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

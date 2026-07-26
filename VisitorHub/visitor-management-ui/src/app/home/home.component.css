@@ -1,0 +1,107 @@
+.visior-home {
+    background: url("/assets/images/visitor-home.jpg");
+    width: 100%;
+    height: 100%;
+    min-height: 700px;
+    max-height: 700px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    object-fit: cover;
+    margin-top: -47px;
+}
+
+.content-overlay {
+    position: absolute;
+    top: 50%;
+    /* Centers vertically */
+    left: 50%;
+    /* Centers horizontally */
+    transform: translate(-50%, -50%);
+    /* Adjusts the exact position */
+    color: white;
+    /* Ensures text is visible on top of the background */
+    text-align: center;
+    /* Centers the text */
+    overflow-x: hidden;
+}
+
+.content-overlay h1 {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 32.09px;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #0A0A0A;
+}
+
+.content-overlay p {
+    font-size: 17px;
+    font-weight: 500px;
+    align-items: center;
+    line-height: 28px;
+    color: #6B7280;
+}
+
+.content-overlay button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #8c99e0;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.contact-no>label {
+    color: #0A0A0A;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 767px) {
+    .visior-home {
+        min-height: 400px;
+        /* Adjust height for mobile screens */
+        max-height: 400px;
+    }
+
+    .content-overlay h1 {
+        font-size: 20px;
+        /* Make text smaller on mobile */
+        margin-bottom: 15px;
+    }
+
+    .content-overlay p {
+        font-size: 14px;
+        /* Adjust font size for mobile */
+        line-height: 24px;
+        margin-bottom: 20px;
+    }
+
+    .content-overlay button {
+        padding: 8px 16px;
+        /* Adjust padding for mobile screens */
+        font-size: 14px;
+        /* Adjust button text size */
+    }
+}
+
+/* For very small screens (portrait phones in landscape) */
+@media (max-width: 480px) {
+    .content-overlay h1 {
+        font-size: 18px;
+        /* Even smaller heading */
+    }
+
+    .content-overlay p {
+        font-size: 12px;
+        /* Even smaller text */
+    }
+
+    .content-overlay button {
+        padding: 6px 14px;
+        /* Further adjust button size */
+        font-size: 12px;
+    }
+}

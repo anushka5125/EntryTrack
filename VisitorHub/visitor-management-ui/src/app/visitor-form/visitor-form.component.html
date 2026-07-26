@@ -1,0 +1,171 @@
+<div class="center">
+    <app-loader [loading]="loading"></app-loader>
+</div>
+<!-- <div *ngIf="!showForm" class="center">
+    <div class="visior-home">
+        <div class="content-overlay">
+            <h1>Welcome to Visitor Registration</h1>
+            <p>Please click the button below to begin your visitor registration</p>
+            <div class="form-group">
+                <label for="">For Registration Please Enter Your Mobile No.</label>
+            </div>
+            <button (click)="ShowVisitorForm()">Register now</button>
+        </div>
+    </div>
+</div> -->
+<div class="container">
+
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="offcanvas-header border-bottom d-flex justify-content-center">
+                <h3 id="offcanvasRightLabel" class="m-0"><strong>Visitor Information</strong></h3>
+            </div>
+
+            <div class="offcanvas-body">
+                <div *ngIf="isFormVisible">
+                    <form class="form-set" [formGroup]="visitorFormGroup">
+                        <div class="mb-4">
+                            <label for="visitorImage" class="form-label">Visitor Image <span
+                                    class="required-asterisk">*</span></label>
+
+                            <!-- Custom File Upload -->
+                            <div class="custom-file-upload">
+                                <label for="visitorImage" class="file-upload-label">
+                                    Click here to capture image
+                                </label>
+                                <input type="file" class="file-input" id="visitorImage" accept="image/*" capture="user"
+                                    (change)="handleFileUpload($event)" />
+                            </div>
+
+                            <!-- Display feedback message -->
+                            <div *ngIf="feedbackMessage"
+                                [ngClass]="{'text-success': isSuccess, 'text-danger': !isSuccess}" class="mt-2">
+                                {{ feedbackMessage }}
+                            </div>
+
+                            <!-- Display the maximum file size note -->
+                            <small class="text-muted mt-2">Maximum allowed file size: 5 MB</small>
+
+                            <!-- Preview image -->
+                            <div class="mt-3" *ngIf="previewImage">
+                                <img [src]="previewImage" alt="Preview" class="image-preview">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="visitorName" class="form-label">Visitor Name<span
+                                    class="required-asterisk">*</span></label>
+                            <input type="text" class="form-control input-form" id="visitorName"
+                                aria-describedby="emailHelp" placeholder="Enter your name" formControlName="name"
+                                required>
+                            <div *ngIf="visitorFormGroup.get('name')?.invalid && visitorFormGroup.get('name')?.touched">
+                                <small *ngIf="visitorFormGroup.get('name')?.hasError('required')" class="text-danger">
+                                    Name is required.
+                                </small>
+                                <small *ngIf="visitorFormGroup.get('name')?.hasError('pattern')" class="text-danger">
+                                    Name must contain only alphabetic characters, spaces, hyphens, or
+                                    apostrophes.
+                                </small>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="visitorContact" class="form-label">Mobile Number<span
+                                    class="required-asterisk">*</span></label>
+                            <input type="text" class="form-control input-form" id="visitorContact" maxlength="10"
+                                placeholder="Enter mobile no. " formControlName="contact" required>
+                            <!-- <button class="btn btn-danger mt-2" (click)="cancelFetch()" type="button">Cancel
+                                Fetch</button> -->
+                            <div
+                                *ngIf="visitorFormGroup.get('contact')?.hasError('required') && visitorFormGroup.get('contact')?.touched">
+                                <small class="text-danger">Mobile number is required.</small>
+                            </div>
+                            <div
+                                *ngIf="visitorFormGroup.get('contact')?.hasError('pattern') && visitorFormGroup.get('contact')?.touched">
+                                <small class="text-danger">Please enter a valid 10-digit mobile number.</small>
+                            </div>
+                            <div
+                                *ngIf="visitorFormGroup.get('contact')?.hasError('maxlength') && visitorFormGroup.get('contact')?.touched">
+                                <small class="text-danger">Only 10 Digit Allowed</small>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="visitorEmail" class="form-label">email<span
+                                    class="required-asterisk">*</span></label>
+                            <input type="email" class="form-control input-form" id="visitorEmail"
+                                placeholder="Enter your email" formControlName="visitorEmail" required="">
+                        </div>
+                        <div class="mb-4">
+                            <label for="visitTime" class="form-label">Time Of Visit<span
+                                    class="required-asterisk">*</span></label>
+                            <input type="datetime-local" class="form-control input-form" id="visitTime"
+                                formControlName="timeOfVisit" required [min]="dateTimeOfVisit" placeholder="--/-- ">
+                            <div
+                                *ngIf="visitorFormGroup.get('timeOfVisit')?.invalid && visitorFormGroup.get('timeOfVisit')?.touched">
+                                <small *ngIf="visitorFormGroup.get('timeOfVisit')?.hasError('required')"
+                                    class="text-danger">
+                                    Date is required.
+                                </small>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="department" class="form-label">Department<span
+                                    class="required-asterisk">*</span></label>
+                            <select class="form-select input-form" aria-label="Default select example" id="department"
+                                (change)="onDepartmentChange($event)">
+                                <option value="" selected disabled>Select Department</option>
+                                <option *ngFor="let department of departments" [value]="department.departmentId">
+                                    {{ department.departmentName }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label for="employee" class="form-label">Person To Meet<span
+                                    class="required-asterisk">*</span></label>
+                            <select class="form-select input-form" aria-label="Default select example" id="employee"
+                                formControlName="visitedEmployee" required>
+                                <option [ngValue]="null" disabled>Select Employee</option>
+                                <option *ngFor="let employee of visitorEmployees" [ngValue]="employee">
+                                    {{ employee.firstName }} {{ employee.lastName }} ({{ employee.employeeCode
+                                    }})
+                                </option>
+                            </select>
+                            <div
+                                *ngIf="visitorFormGroup.get('visitedEmployee')?.invalid && visitorFormGroup.get('visitedEmployee')?.touched">
+                                <small *ngIf="visitorFormGroup.get('visitedEmployee')?.hasError('required')"
+                                    class="text-danger">
+                                    Emplyoyee is required.
+                                </small>
+                            </div>
+                            <ng-template #noEmployees>
+                                <option [value]="null" disabled>-- No Employees Found --</option>
+                            </ng-template>
+                        </div>
+                        <div class="mb-4">
+                            <label for="exampleFormControlTextarea1" class="form-label">Purpose Of Visit<span
+                                    class="required-asterisk">*</span></label>
+                            <textarea class="form-control" id="purpose" rows="3" maxlength="500"
+                                placeholder="Enter your purpose" formControlName="purposeOfVisit" required
+                                (input)="updateCharCount($event)"></textarea>
+                            <small id="charCount" class="char-count">{{ maxLength - currentLength }} characters
+                                remaining</small>
+                            <div
+                                *ngIf="visitorFormGroup.get('purposeOfVisit')?.invalid && visitorFormGroup.get('purposeOfVisit')?.touched">
+                                <small *ngIf="visitorFormGroup.get('purposeOfVisit')?.hasError('required')"
+                                    class="text-danger">
+                                    Purpose of visit is required.
+                                </small>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary-set" (click)="onSubmit()">Submit</button>
+                        <button type="reset" class="btn btn-primary-set" (click)="resetForm()"
+                            style="margin-left: 10px;">Reset</button>
+
+                    </form>
+                </div>
+                <div *ngIf="successMessage" class="success-message mt-3">
+                    {{ successMessage }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

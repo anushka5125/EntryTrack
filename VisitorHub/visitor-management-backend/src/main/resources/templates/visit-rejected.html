@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visit Rejection Notification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .header {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .content {
+            padding: 20px;
+            font-size: 16px;
+        }
+        .footer {
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            padding: 10px;
+            border-top: 1px solid #f1f1f1;
+        }
+        .button {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .button:hover {
+            background-color: #e53935;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Visit Rejected Notification</h2>
+    </div>
+
+    <div class="content">
+        <p>Hello <span th:text="${visitorName}">[Visitor Name]</span>,</p>
+
+        <p>We regret to inform you that your visit scheduled for the following details has been rejected:</p>
+
+        <ul>
+            <li><strong>Visitor Name:</strong> <span th:text="${visitorName}">[Visitor Name]</span></li>
+            <li><strong>Purpose of Visit:</strong> <span th:text="${purposeOfVisit}">[Purpose of Visit]</span></li>
+            <li><strong>Meeting With:</strong> <span th:text="${employeeName}">[Meeting With]</span></li>
+        </ul>
+
+        <p>We apologize for any inconvenience caused. If you have any questions or would like to discuss this further,
+            feel free to reach out to us.</p>
+    </div>
+
+    <div class="footer">
+        <p>Thank you for your understanding. <br>Aavantika Gas Limited (AGL)<br>A Joint Venture Company of GAIL & HPCL
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

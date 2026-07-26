@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+
+  # Maildev for testing emails
+  mail-dev:
+    container_name: ms_mail_dev
+    image: maildev/maildev
+    ports:
+      - 1080:1080   # Maildev Web UI
+      - 1025:1025   # SMTP port for sending emails
+    networks:
+      - dev-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:1080"]
+      interval: 30s
+      retries: 3
+      start_period: 10s
+      timeout: 10s
+
+  # Zipkin for distributed tracing (optional, if you're using Zipkin)
+  zipkin:
+    image: openzipkin/zipkin:latest
+    container_name: ms_zipkin
+    ports:
+      - 9411:9411   # Zipkin UI
+    networks:
+      - dev-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9411"]
+      interval: 30s
+      retries: 3
+      start_period: 10s
+      timeout: 10s
+
+  # Your Application Service
+#  app:
+#    image: visitor-management-system:latest
+#    container_name: visitor_management_app
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
+#    ports:
+#      - 8080:8080   # Spring Boot default port
+#    environment:
+#      SPRING_CONFIG_ACTIVATE_ON-PROFILE: dev
+#      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/fabhrdemo?useSSL=false
+#      SPRING_DATASOURCE_USERNAME: demo
+#      SPRING_DATASOURCE_PASSWORD: ZAQ!2wsx
+#      SPRING_MAIL_HOST: mail-dev
+#      SPRING_MAIL_PORT: 1025
+#      SPRING_MAIL_USERNAME: nitin
+#      SPRING_MAIL_PASSWORD: nitin
+#      JWT_SECRET: yZWDmvS1W8-MUppCxwLmfeCAOEHiVN79wa_u9RSbsI
+#      BARCODE_PATH: /app/tmp/VisitorFormQRCode.png
+#    depends_on:
+#      - mail-dev
+#      - zipkin   # Ensure that Zipkin is up if you're using it
+#    volumes:
+#      - app_data:/app/tmp   # Mount the app_data volume for storing QR codes or temporary files
+#    networks:
+#      - dev-network
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]  # Spring Boot Actuator health endpoint
+#      interval: 30s
+#      retries: 3
+#      start_period: 10s
+#      timeout: 10s
+
+volumes:
+  app_data: null  # Named volume for storing temporary files (QR codes, etc.)
+
+networks:
+  dev-network:
+    driver: bridge  # Use the default bridge network for communication between containers

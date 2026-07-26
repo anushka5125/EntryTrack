@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .email-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .otp-code {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 30px;
+        }
+
+        .footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="email-container">
+    <div class="header">
+        <h2>OTP Verification</h2>
+    </div>
+    <p>Dear User,</p>
+    <p>We have received a request to verify your account. Please use
+        the OTP below to complete the verification process:</p>
+
+    <div class="otp-code">
+        <span th:text="${otp}"></span>
+    </div>
+
+    <p>If you did not request this, please ignore this email.</p>
+
+    <div class="footer">
+        <p>
+            &copy; <span th:text="${currentYear}"></span> Aavantika Gas Limited (AGL). All
+            rights reserved.
+        </p>
+    </div>
+</div>
+</body>
+</html>

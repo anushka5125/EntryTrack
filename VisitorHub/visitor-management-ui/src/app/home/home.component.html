@@ -1,0 +1,27 @@
+<div class="center">
+    <div class="visior-home">
+        <div class="content-overlay">
+            <h1>Welcome to Visitor Registration</h1>
+            <p>Please click the button below to begin your visitor registration</p>
+            <form [formGroup]="contactForm">
+                <div class="form-group">
+                    <label for="">For Registration Please Enter Your Mobile No.</label>
+                    <input type="text" class="form-control input-form" id="visitorContact" maxlength="10"
+                        placeholder="Enter mobile no. " formControlName="contact">
+                    <div
+                        *ngIf="contactForm.get('contact')?.hasError('required') && contactForm.get('contact')?.touched">
+                        <small class="text-danger">Mobile number is required.</small>
+                    </div>
+                    <div *ngIf="contactForm.get('contact')?.hasError('pattern') && contactForm.get('contact')?.touched">
+                        <small class="text-danger">Please enter a valid 10-digit mobile number.</small>
+                    </div>
+                    <div
+                        *ngIf="contactForm.get('contact')?.hasError('maxlength') && contactForm.get('contact')?.touched">
+                        <small class="text-danger">Only 10 Digit Allowed</small>
+                    </div>
+                </div>
+                <button (click)="ShowVisitorForm()">Register now</button>
+            </form>
+        </div>
+    </div>
+</div>

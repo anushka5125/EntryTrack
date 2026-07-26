@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Visitor Arrival Notification</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+        }
+        .header h2 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 600;
+        }
+        .content {
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .content p {
+            margin: 10px 0;
+        }
+        .content strong {
+            color: #007bff;
+        }
+        .visitor-info {
+            background-color: #e9f5ff;
+            border-left: 5px solid #007bff;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .button-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .button {
+            cursor: pointer;
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 16px;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 25px;
+            background: linear-gradient(90deg, #28a745, #218838);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        .button:hover {
+            opacity: 0.9;
+        }
+        .button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .footer {
+            text-align: center;
+            color: #777777;
+            font-size: 12px;
+            padding-top: 20px;
+            border-top: 1px solid #eeeeee;
+            margin-top: 20px;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            .header h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>Visitor Arrival Notification</h2>
+    </div>
+    <div class="content">
+        <p>Dear <strong th:text="${employeeName}">Employee</strong>,</p>
+        <p>We would like to inform you that a visitor has arrived to meet you.</p>
+        <div class="visitor-info">
+            <p>
+                <img src="https://img.icons8.com/ios-filled/50/007bff/user.png" class="icon" alt="Visitor Icon"
+                     style="max-width: 24px; height: auto;"/>
+                <strong>Visitor Name:</strong> <span th:text="${visitorName}">Visitor Name</span>
+            </p>
+            <p>
+                <img src="https://img.icons8.com/ios-filled/50/007bff/phone.png" class="icon" alt="Visitor Icon"
+                     style="max-width: 24px; height: auto;"/>
+                <strong>Visitor Contact:</strong> <span th:text="${visitorContact}">Visitor Contact</span>
+            </p>
+            <p>
+                <img src="https://img.icons8.com/ios-filled/50/007bff/clipboard.png" class="icon" alt="Purpose Icon"
+                     style="max-width: 24px; height: auto;"/>
+                <strong>Purpose of Visit:</strong> <span th:text="${purposeOfVisit}">Purpose</span>
+            </p>
+        </div>
+        <p>Please make the necessary arrangements to welcome your visitor.</p>
+
+        <div class="button-container">
+            <!-- Disable the button if the action has already been taken (accepted or rejected) -->
+            <a th:if="${actionTaken == false}" th:href="${visitorAcceptUrl}" class="button">Go to Acceptance Form</a>
+            <button th:if="${actionTaken == true}" class="button" disabled>Action Already Taken</button>
+        </div>
+
+        <p>Best Regards,<br>Aavantika Gas Limited (AGL),<br>A Joint Venture Company of GAIL & HPCL</p>
+    </div>
+    <div class="footer">
+        <p>This is an automated message. Please do not reply.</p>
+    </div>
+</div>
+</body>
+</html>

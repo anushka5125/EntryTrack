@@ -1,0 +1,11 @@
+.current-date-time {
+    font-size: 14px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Add a margin-right to create a gap */
+.btn-primary-set+.btn-primary-set {
+    margin-left: 10px;
+    /* Adjust the value as needed */
+}

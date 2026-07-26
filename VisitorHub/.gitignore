@@ -1,0 +1,18 @@
+node_modules/
+.env
+dist/
+build/
+
+frontend/node_modules/
+backend/node_modules/
+
+frontend/.env
+backend/.env
+
+.vscode/
+.DS_Store
+
+# Angular
+.angular/
+dist/
+node_modules/

@@ -1,0 +1,148 @@
+<div class="center">
+    <app-loader [loading]="loading"></app-loader>
+</div>
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <div class="d-flex justify-content-between" [formGroup]="reportForm">
+            <h2 class="mb-3">Visitors Report</h2>
+
+            <!-- From Date Picker -->
+            <div class="mb-4 position-relative">
+                <label for="fromDate" class="form-label label-from-to">From Date<span
+                        class="required-asterisk">*</span></label>
+                <input type="date" class="form-control input-form" id="fromDate" formControlName="fromDate" required>
+            </div>
+
+            <!-- To Date Picker -->
+            <div class="mb-4 position-relative">
+                <label for="toDate" class="form-label label-from-to">To Date<span
+                        class="required-asterisk">*</span></label>
+                <input type="date" class="form-control input-form" id="toDate" formControlName="toDate" required>
+            </div>
+
+            <!-- Download Button -->
+            <button type="button" class="btn fab-btn btn-bordered m-r-10" (click)="downloadReport()">
+                <i class="fas fa-download"></i> Download
+            </button>
+        </div>
+
+
+        <div class="table-main">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Profile</th>
+                        <th scope="col">Time of Visit</th>
+                        <th scope="col">Person to Meet</th>
+                        <th scope="col">Purpose of Visit</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- No Data Message -->
+                    <tr *ngIf="filterVisitors().length === 0">
+                        <td colspan="6" class="text-center no-data">
+                            <div class="no-data-message">
+                                <img src="https://img.icons8.com/ios-filled/50/ff4d4d/error.png" alt="No Data Icon">
+                                <p>No data to display</p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Visitor Rows -->
+                    <tr *ngFor="let visitor of filterVisitors() | paginate: { itemsPerPage: itemsPerPage, currentPage: p }"
+                        [ngClass]="{'highlight-row': highlightedVisitorIds.includes(visitor.id)}">
+                        <td>
+                            <div class="d-flex gap-2 align-items-center">
+                                <div class="profile-cycle">
+                                    <!-- <img *ngIf="visitor.imagePath && visitor.imagePath !== ''" [src]="visitor.imagePath"
+                                        alt="Visitor Profile"> -->
+                                    <div *ngIf="visitor.imagePath && visitor.imagePath !== ''">
+                                        <img [src]="getImageUrl(visitor?.imagePath ?? '')" alt="Visitor Profile"
+                                            class="image">
+                                    </div>
+                                    <!-- Display the initials if no image is available -->
+                                    <div *ngIf="!visitor.imagePath || visitor.imagePath === ''">
+                                        <div class="visitor-initials">
+                                            <span>{{ getInitials(visitor.visitorName) }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4>{{ visitor.visitorName }}</h4>
+                                    <p>{{ visitor.visitorContact }}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="date-text">{{ visitor.timeOfVisit | date:'medium' }}</span></td>
+                        <td>
+                            <h4> {{ visitor.employeeName }} <span>({{ visitor.employeeDesignation
+                                    }})</span></h4>
+                        </td>
+                        <td>{{ visitor.purposeOfVisit }}</td>
+                        <td [ngClass]="{
+                        'pending': visitor.acceptance === 'PENDING',
+                        'accepted': visitor.acceptance === 'ACCEPTED',
+                        'rejected': visitor.acceptance === 'REJECTED'
+                      }">
+                            <h4>{{ visitor.acceptance }}</h4>
+                        </td>
+                        <td>
+                            <!-- Visitor Details Button -->
+                            <button type="button" class="btn btn-link" data-bs-toggle="offcanvas"
+                                data-bs-target="#visitorProfile" aria-controls="offcanvasRight"
+                                (click)="viewVisitorDetails(visitor)">
+                                <img src="assets/images/info.svg" alt="Details Icon">
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <pagination-controls (pageChange)="p = $event"></pagination-controls>
+    </div>
+</div>
+
+<!-- Visitor Profile Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="visitorProfile" aria-labelledby="offcanvasRightLabel">
+    <div class="offcanvas-header">
+        <h2>Profile</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div *ngIf="selectedVisitor; else noVisitorSelected">
+            <div class="user-profile">
+                <div *ngIf="selectedVisitor?.imagePath && visitor?.imagePath !== ''">
+                    <!-- <img [src]="selectedVisitor.imagePath" alt="Visitor Profile" class="image"> -->
+                    <img [src]="getImageUrl(selectedVisitor.imagePath ?? '')" alt="Visitor Profile" class="image">
+                </div>
+
+                <div *ngIf="!selectedVisitor.imagePath || selectedVisitor.imagePath === ''">
+                    <div class="visitor-initialssss">
+                        <span>{{ getInitials(selectedVisitor.visitorName) }}</span>
+                    </div>
+                </div>
+            </div>
+            <ul class="mt-4">
+                <li>Name - <strong>{{ selectedVisitor.visitorName }}</strong></li>
+                <li>Mobile Number - <strong>{{ selectedVisitor.visitorContact }}</strong></li>
+                <li>Time of Visit - <strong>{{ selectedVisitor.timeOfVisit | date:'medium' }}</strong></li>
+                <li>Person to Meet - <strong>{{ selectedVisitor.employeeName }} ({{
+                        selectedVisitor.employeeCode }})</strong></li>
+                <li>Purpose of Visit - <strong>{{ selectedVisitor.purposeOfVisit }}</strong></li>
+                <li>Status - <strong [ngClass]="{
+                'accepted': selectedVisitor.acceptance === 'ACCEPTED',
+                'pending': selectedVisitor.acceptance === 'PENDING',
+                'rejected': selectedVisitor.acceptance === 'REJECTED'
+            }">{{ selectedVisitor.acceptance }}</strong></li>
+            </ul>
+        </div>
+        <!-- No Visitor Selected -->
+        <ng-template #noVisitorSelected>
+            <div class="text-center">
+                <p>No visitor selected</p>
+            </div>
+        </ng-template>
+    </div>
+</div>
